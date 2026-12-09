@@ -1,0 +1,23 @@
+[env]
+FORGE_ORG = "rubythems"
+
+[tools]
+ruby = "4.0.10"
+
+[tasks.deps-local]
+raw = true
+description = "Update dependencies against local family and Kettle sources"
+run = "RUBYTHEMS_DEV={{config_root}} KETTLE_DEV_DEV={{config_root}}/../kettle-dev bundle exec kettle-family bup --execute --no-commit"
+
+[tasks.deps-release]
+raw = true
+description = "Update dependencies from released sources and commit lockfiles"
+run = "RUBYTHEMS_DEV=false KETTLE_DEV_DEV=false bundle exec kettle-family bup --execute --commit"
+
+[tasks.release]
+description = "Publish the family; pass release options after --"
+raw = true
+run = "RUBYTHEMS_DEV={{config_root}} bundle exec kettle-family release --execute --publish --secrets-provider op"
+
+[task_config]
+includes = ["mise-family.tasks.toml"]

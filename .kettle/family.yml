@@ -1,0 +1,25 @@
+family:
+  name: rubythems
+  mode: sibling_repos
+  local_path_env: RUBYTHEMS_DEV
+
+release:
+  graph_contract: registry_only
+
+members:
+  roots:
+    - gemserver-purl
+    - them-server
+    - gemserver-gem_coop
+    - gemserver-gems_bridgetownrb_com
+  order:
+    mode: dependency
+    hints:
+      - gemserver-purl
+      - them-server
+      - gemserver-gem_coop
+      - gemserver-gems_bridgetownrb_com
+
+pre_release:
+  image_url_skip_patterns:
+    - https://img.shields.io/*
