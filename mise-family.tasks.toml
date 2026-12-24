@@ -61,6 +61,11 @@ description = "Sync canonical family-root tooling from the org .github checkout;
 raw = true
 run = "bundle exec kettle-family sync-root"
 
+[clone]
+description = "Clone missing family repositories; pass --from-org --interactive after -- for org discovery"
+raw = true
+run = "bundle exec kettle-family clone --execute"
+
 [install]
 description = "Build and install selected local family gems"
 raw = true
